@@ -1,9 +1,12 @@
 
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+
 import java.util.List;
 import java.util.ArrayList;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -22,7 +25,7 @@ public class HistoricoMedico {
 
     public void adicionarInformacao(String info) {
         if (info == null || info.isBlank()) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "A informação não pode ser vazia."
             );
         }
@@ -42,6 +45,7 @@ public class HistoricoMedico {
             List<String> informacoesRelevantes) {
         this.informacoesRelevantes = informacoesRelevantes;
     }
+    @JsonIgnore
     public Paciente getPaciente() {
         return paciente;
     }

@@ -1,6 +1,10 @@
 
 package grupo4.backend.services;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RecursoNaoEncontradoException;
+import grupo4.backend.exceptions.RegraDeNegocioException;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -46,7 +50,7 @@ public class InternacaoService {
     public Internacao buscarPorId(int id) {
         return internacaoRepository.findById(id)
                 .orElseThrow(() ->
-                    new RuntimeException("Internação não encontrada."));
+                    new RecursoNaoEncontradoException("Internação não encontrada."));
     }
 
     @Transactional
@@ -58,26 +62,26 @@ public class InternacaoService {
                 || dados.profissionalId() == null
                 || dados.quartoId() == null) {
 
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Preencha todos os dados obrigatórios da internação."
             );
         }
 
         Paciente paciente = pacienteRepository.findById(dados.pacienteId())
                 .orElseThrow(() ->
-                    new RuntimeException("Paciente não encontrado."));
+                    new RecursoNaoEncontradoException("Paciente não encontrado."));
 
         ProfissionalSaude profissional =
                 profissionalRepository.findById(dados.profissionalId())
                 .orElseThrow(() ->
-                    new RuntimeException("Profissional não encontrado."));
+                    new RecursoNaoEncontradoException("Profissional não encontrado."));
 
         Quarto quarto = quartoRepository.findById(dados.quartoId())
                 .orElseThrow(() ->
-                    new RuntimeException("Quarto não encontrado."));
+                    new RecursoNaoEncontradoException("Quarto não encontrado."));
 
         if (!quarto.possuiVaga()) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "O quarto está sem vagas disponíveis."
             );
         }
@@ -100,7 +104,7 @@ public class InternacaoService {
         Internacao internacao = buscarPorId(id);
 
         if (!internacao.estaAtiva()) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Não é possível alterar uma internação encerrada."
             );
         }
@@ -108,13 +112,13 @@ public class InternacaoService {
         if (dados.dataEntrada() == null
                 || dados.dataPrevistaAlta() == null) {
 
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "As datas de entrada e de alta prevista são obrigatórias."
             );
         }
 
         if (dados.dataPrevistaAlta().isBefore(dados.dataEntrada())) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "A data prevista de alta não pode ser anterior à entrada."
             );
         }
@@ -142,7 +146,7 @@ public class InternacaoService {
         Internacao internacao = buscarPorId(id);
 
         if (internacao.estaAtiva()) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Não é possível excluir uma internação ativa. Registre a alta primeiro."
             );
         }

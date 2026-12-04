@@ -1,5 +1,8 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RegraDeNegocioException;
+
 import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
@@ -52,7 +55,7 @@ public class Internacao {
         this.quarto = quarto;
 
         if (!validarCondicoes()) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Dados inválidos para realizar a internação."
             );
         }
@@ -62,13 +65,13 @@ public class Internacao {
 
     public void registrarAlta(LocalDate data) {
         if (!estaAtiva()) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Esta internação já foi encerrada."
             );
         }
 
         if (data == null || data.isBefore(dataEntrada)) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Data de alta inválida."
             );
         }

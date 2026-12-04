@@ -1,6 +1,10 @@
 
 package grupo4.backend.services;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RecursoNaoEncontradoException;
+import grupo4.backend.exceptions.RegraDeNegocioException;
+
 import grupo4.backend.dto.ConsultaRequest;
 
 import grupo4.backend.models.Consulta;
@@ -15,7 +19,10 @@ import grupo4.backend.repositories.ConsultaRepository;
 import grupo4.backend.repositories.PacienteRepository;
 import grupo4.backend.repositories.ProfissionalSaudeRepository;
 
+import grupo4.backend.models.enums.StatusConsulta;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -43,27 +50,33 @@ public class ConsultaService {
     public Consulta buscarPorId(Integer id) {
         return consultaRepository.findById(id)
                 .orElseThrow(() ->
-                    new RuntimeException("Consulta não encontrada"));
+                    new RecursoNaoEncontradoException("Consulta não encontrada"));
     }
 
     public Consulta cadastrar(ConsultaRequest dados) {
 
         if (dados.tipo() == null || dados.tipo().isBlank()) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Informe o tipo da consulta."
+            );
+        }
+
+        if (dados.pacienteId() == null || dados.profissionalId() == null) {
+            throw new DadosInvalidosException(
+                "Informe o paciente e o profissional da consulta."
             );
         }
 
         Paciente paciente = pacienteRepository.findById(
             dados.pacienteId()
         ).orElseThrow(() ->
-            new RuntimeException("Paciente não encontrado")
+            new RecursoNaoEncontradoException("Paciente não encontrado")
         );
 
         ProfissionalSaude profissional = profissionalRepository.findById(
             dados.profissionalId()
         ).orElseThrow(() ->
-            new RuntimeException("Profissional não encontrado")
+            new RecursoNaoEncontradoException("Profissional não encontrado")
         );
 
         Consulta consulta;
@@ -73,7 +86,7 @@ public class ConsultaService {
             case "ROTINA" -> {
 
                 if (!(profissional instanceof MedicoClinicoGeral)) {
-                    throw new IllegalArgumentException(
+                    throw new DadosInvalidosException(
                         "Consulta de rotina exige um médico clínico-geral."
                     );
                 }
@@ -90,13 +103,13 @@ public class ConsultaService {
             case "ESPECIALIZADA" -> {
 
                 if (!(profissional instanceof MedicoEspecialista)) {
-                    throw new IllegalArgumentException(
+                    throw new DadosInvalidosException(
                         "Consulta especializada exige um médico especialista."
                     );
                 }
 
                 if (dados.especialidade() == null) {
-                    throw new IllegalArgumentException(
+                    throw new DadosInvalidosException(
                         "Informe a especialidade da consulta."
                     );
                 }
@@ -111,7 +124,7 @@ public class ConsultaService {
                 );
             }
 
-            default -> throw new IllegalArgumentException(
+            default -> throw new DadosInvalidosException(
                 "Tipo de consulta inválido."
             );
         }
@@ -124,8 +137,8 @@ public class ConsultaService {
         Consulta consulta = buscarPorId(id);
 
         if (consulta.getStatusConsulta() !=
-                grupo4.backend.models.enums.StatusConsulta.AGENDADA) {
-            throw new IllegalStateException(
+                StatusConsulta.AGENDADA) {
+            throw new RegraDeNegocioException(
                 "Somente consultas agendadas podem ser atualizadas."
             );
         }
@@ -135,7 +148,7 @@ public class ConsultaService {
             dados.motivo() == null ||
             dados.motivo().isBlank()) {
 
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Informe data, horário e motivo da consulta."
             );
         }
@@ -152,12 +165,39 @@ public class ConsultaService {
         Consulta consulta = buscarPorId(id);
 
         if (consulta.getStatusConsulta() !=
-                grupo4.backend.models.enums.StatusConsulta.AGENDADA) {
-            throw new IllegalStateException(
+                StatusConsulta.AGENDADA) {
+            throw new RegraDeNegocioException(
                 "Somente consultas agendadas podem ser excluídas."
             );
         }
 
         consultaRepository.delete(consulta);
+    }
+
+    /**
+     * Muda a situação da consulta respeitando o fluxo permitido
+     * (ex.: concluída não volta a agendada).
+     */
+    @Transactional
+    public Consulta mudarStatus(Integer id, StatusConsulta novoStatus) {
+        Consulta consulta = buscarPorId(id);
+        StatusConsulta atual = consulta.getStatusConsulta();
+
+        if (!consulta.alterarStatus(novoStatus)) {
+            throw new RegraDeNegocioException(
+                "Não é possível mudar a consulta de " + atual
+                + " para " + novoStatus + "."
+            );
+        }
+
+        return consultaRepository.save(consulta);
+    }
+
+    /** Conclui a consulta registrando as observações médicas. */
+    @Transactional
+    public Consulta realizar(Integer id, String observacoes) {
+        Consulta consulta = buscarPorId(id);
+        consulta.realizar(observacoes);
+        return consultaRepository.save(consulta);
     }
 }

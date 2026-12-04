@@ -2,6 +2,7 @@
 package grupo4.backend.controllers;
 
 import grupo4.backend.dto.ProfissionalRequest;
+import jakarta.validation.Valid;
 import grupo4.backend.models.ProfissionalSaude;
 import grupo4.backend.services.ProfissionalSaudeService;
 
@@ -39,7 +40,7 @@ public class ProfissionalSaudeController {
 
     @PostMapping
     public ResponseEntity<ProfissionalSaude> cadastrar(
-            @RequestBody ProfissionalRequest dados) {
+            @Valid @RequestBody ProfissionalRequest dados) {
 
         ProfissionalSaude novoProfissional =
                 profissionalService.cadastrar(dados);
@@ -50,7 +51,7 @@ public class ProfissionalSaudeController {
     @PutMapping("/{id}")
     public ResponseEntity<ProfissionalSaude> atualizar(
             @PathVariable Integer id,
-            @RequestBody ProfissionalRequest dados) {
+            @Valid @RequestBody ProfissionalRequest dados) {
 
         ProfissionalSaude profissionalAtualizado =
                 profissionalService.atualizar(id, dados);

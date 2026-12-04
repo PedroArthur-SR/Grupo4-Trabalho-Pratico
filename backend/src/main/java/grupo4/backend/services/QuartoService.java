@@ -1,6 +1,10 @@
 
 package grupo4.backend.services;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RecursoNaoEncontradoException;
+import grupo4.backend.exceptions.RegraDeNegocioException;
+
 import grupo4.backend.dto.QuartoRequest;
 import grupo4.backend.models.Quarto;
 import grupo4.backend.models.Internacao;
@@ -29,7 +33,7 @@ public class QuartoService {
     public Quarto buscarPorId(Integer id) {
         return quartoRepository.findById(id)
                 .orElseThrow(() ->
-                    new RuntimeException("Quarto não encontrado"));
+                    new RecursoNaoEncontradoException("Quarto não encontrado"));
     }
 
     public Quarto cadastrar(QuartoRequest dados) {
@@ -46,6 +50,7 @@ public class QuartoService {
         return quartoRepository.save(quarto);
     }
 
+    @Transactional
     public Quarto atualizar(Integer id, QuartoRequest dados) {
 
         validarDados(dados);
@@ -57,7 +62,7 @@ public class QuartoService {
                 .count();
 
         if (dados.capacidadeMaxima() < ocupacaoAtual) {
-            throw new IllegalArgumentException(
+            throw new RegraDeNegocioException(
                 "A capacidade não pode ser menor que a ocupação atual."
             );
         }
@@ -70,12 +75,13 @@ public class QuartoService {
         return quartoRepository.save(quarto);
     }
 
+    @Transactional
     public void excluir(Integer id) {
 
         Quarto quarto = buscarPorId(id);
 
         if (!quarto.getInternacoes().isEmpty()) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Não é possível excluir um quarto que possui internações associadas."
             );
         }
@@ -86,25 +92,25 @@ public class QuartoService {
     private void validarDados(QuartoRequest dados) {
 
         if (dados.numero() <= 0) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "O número do quarto deve ser positivo."
             );
         }
 
         if (dados.andar() < 0) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "O andar não pode ser negativo."
             );
         }
 
         if (dados.capacidadeMaxima() <= 0) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "A capacidade máxima deve ser positiva."
             );
         }
 
         if (dados.tipo() == null) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Informe o tipo do quarto."
             );
         }

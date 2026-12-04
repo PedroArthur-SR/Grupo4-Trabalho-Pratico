@@ -1,11 +1,15 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RegraDeNegocioException;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import grupo4.backend.models.enums.TipoQuarto;
 import grupo4.backend.models.enums.SituacaoQuarto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
@@ -38,7 +42,7 @@ public class Quarto {
 
     public Quarto(int numero, int andar, int capacidadeMaxima, TipoQuarto tipo) {
         if (numero <= 0 || andar < 0 || capacidadeMaxima <= 0 || tipo == null) {
-            throw new IllegalArgumentException("Dados inválidos para cadastrar o quarto.");
+            throw new DadosInvalidosException("Dados inválidos para cadastrar o quarto.");
         }
 
         this.numero = numero;
@@ -58,19 +62,19 @@ public class Quarto {
 
     public void adicionarInternacao(Internacao internacao) {
         if (internacao == null) {
-            throw new IllegalArgumentException("A internação não pode ser nula.");
+            throw new DadosInvalidosException("A internação não pode ser nula.");
         }
 
         if (internacoes.contains(internacao)) {
-            throw new IllegalStateException("Esta internação já está associada ao quarto.");
+            throw new RegraDeNegocioException("Esta internação já está associada ao quarto.");
         }
 
         if (!possuiVaga()) {
-            throw new IllegalStateException("O quarto está sem vagas.");
+            throw new RegraDeNegocioException("O quarto está sem vagas.");
         }
 
         if (internacao.getQuarto() != null && internacao.getQuarto() != this) {
-            throw new IllegalStateException("A internação já está associada a outro quarto.");
+            throw new RegraDeNegocioException("A internação já está associada a outro quarto.");
         }
 
         internacao.setQuarto(this);
@@ -130,7 +134,15 @@ public class Quarto {
         return situacao;
     }
 
+    @JsonIgnore
     public List<Internacao> getInternacoes() {
         return internacoes;
+    }
+
+    /** Quantidade de internações ativas (leitos ocupados). */
+    public int getOcupacaoAtual() {
+        return (int) internacoes.stream()
+                .filter(Internacao::estaAtiva)
+                .count();
     }
 }

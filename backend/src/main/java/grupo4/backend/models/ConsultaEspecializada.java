@@ -1,5 +1,7 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+
 import grupo4.backend.models.enums.Especialidade;
 import grupo4.backend.models.enums.StatusConsulta;
 
@@ -38,7 +40,7 @@ public class ConsultaEspecializada extends Consulta {
         this.especialidade = especialidade;
         setPaciente(paciente);
         if (!validarCondicoes()) {
-        throw new IllegalArgumentException(
+        throw new DadosInvalidosException(
             "Dados inválidos para consulta especializada."
         );
     }
@@ -64,5 +66,10 @@ public class ConsultaEspecializada extends Consulta {
 
     public void setEspecialidade(Especialidade especialidade) {
         this.especialidade = especialidade;
+    }
+
+    @Override
+    public String getTipo() {
+        return "ESPECIALIZADA";
     }
 }

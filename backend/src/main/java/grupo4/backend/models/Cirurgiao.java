@@ -1,5 +1,7 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+
 import jakarta.persistence.Entity;
 @Entity 
 
@@ -15,14 +17,14 @@ public class Cirurgiao extends ProfissionalSaude {
 
     public void registrarProcedimento(ProcedimentoCirurgico procedimento) {
         if (procedimento == null) {
-            throw new IllegalArgumentException("O procedimento não pode ser nulo.");
+            throw new DadosInvalidosException("O procedimento não pode ser nulo.");
         }
 
         procedimento.setCirurgiaoResponsavel(this);
 
         if (!procedimento.validarCondicoes()) {
             procedimento.setCirurgiaoResponsavel(null);
-            throw new IllegalArgumentException("Procedimento inválido.");
+            throw new DadosInvalidosException("Procedimento inválido.");
         }
     }
 
@@ -33,5 +35,9 @@ public class Cirurgiao extends ProfissionalSaude {
     public void setAreaAtuacao(String areaAtuacaoCirurgica) {
         this.areaAtuacaoCirurgica = areaAtuacaoCirurgica;
     }
-    
+
+    @Override
+    public String getTipo() {
+        return "CIRURGIAO";
+    }
 }

@@ -41,6 +41,9 @@ public abstract class ProfissionalSaude {
         );
     }
 
+    /** Categoria do profissional, exposta na API. */
+    public abstract String getTipo();
+
     public int getId() {
         return id;
     }

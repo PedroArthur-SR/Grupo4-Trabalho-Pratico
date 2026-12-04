@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Consulta - Sistema Hospitalar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="consulta-form">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">✚</span><div>SIH<small>Sistema Hospitalar</small></div></div>
+    <nav>
+      <a href="index.html">Painel</a>
+      <a href="pacientes.html">Pacientes</a>
+      <a href="profissionais.html">Profissionais</a>
+      <a href="consultas.html" class="active">Consultas</a>
+      <a href="internacoes.html">Internações</a>
+      <a href="quartos.html">Quartos</a>
+      <a href="historico.html">Histórico Médico</a>
+    </nav>
+  </aside>
+
+    <main>
+    <div id="mensagens"></div>
+    <div class="page-header">
+      <div>
+        <p class="breadcrumb"><a href="consultas.html">Consultas</a> / <span id="breadcrumb-atual">Agendar</span></p>
+        <h1 id="titulo">Agendar Consulta</h1>
+      </div>
+    </div>
+
+    <form class="card" id="formulario">
+      <div class="alert alert-info">
+        O tipo da consulta define quem pode atendê-la: consultas de rotina são feitas
+        por médicos clínicos gerais e consultas especializadas, por especialistas.
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="tipo">Tipo de consulta <span class="required">*</span></label>
+          <select id="tipo" required>
+            <option value="">Selecione...</option>
+            <option value="ROTINA">Consulta de rotina</option>
+            <option value="ESPECIALIZADA">Consulta especializada</option>
+          </select>
+          <span class="hint" id="dica-tipo"></span>
+        </div>
+        <div class="field">
+          <label for="paciente">Paciente <span class="required">*</span></label>
+          <select id="paciente" required></select>
+        </div>
+        <div class="field">
+          <label for="profissional">Profissional responsável <span class="required">*</span></label>
+          <select id="profissional" required></select>
+        </div>
+        <div class="field" id="bloco-situacao" hidden>
+          <label>Situação</label>
+          <div id="situacao"></div>
+        </div>
+        <div class="field">
+          <label for="data">Data <span class="required">*</span></label>
+          <input type="date" id="data" required>
+        </div>
+        <div class="field">
+          <label for="horario">Horário <span class="required">*</span></label>
+          <input type="time" id="horario" step="1800" required>
+        </div>
+        <div class="field full">
+          <label for="motivo">Motivo da consulta <span class="required">*</span></label>
+          <input type="text" id="motivo" placeholder="Ex.: Dor no peito, retorno, check-up" required>
+        </div>
+        <div class="field full" id="bloco-observacoes" hidden>
+          <label for="observacoes">Observações médicas</label>
+          <textarea id="observacoes"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="consultas.html" class="btn">Cancelar</a>
+        <button type="submit" id="botao-salvar" class="btn btn-primary">Agendar consulta</button>
+      </div>
+    </form>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

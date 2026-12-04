@@ -2,6 +2,7 @@
 package grupo4.backend.controllers;
 
 import grupo4.backend.dto.QuartoRequest;
+import jakarta.validation.Valid;
 import grupo4.backend.models.Quarto;
 import grupo4.backend.services.QuartoService;
 
@@ -38,7 +39,7 @@ public class QuartoController {
 
     @PostMapping
     public ResponseEntity<Quarto> cadastrar(
-            @RequestBody QuartoRequest dados) {
+            @Valid @RequestBody QuartoRequest dados) {
 
         Quarto novoQuarto = quartoService.cadastrar(dados);
 
@@ -48,7 +49,7 @@ public class QuartoController {
     @PutMapping("/{id}")
     public ResponseEntity<Quarto> atualizar(
             @PathVariable Integer id,
-            @RequestBody QuartoRequest dados) {
+            @Valid @RequestBody QuartoRequest dados) {
 
         Quarto quartoAtualizado =
                 quartoService.atualizar(id, dados);

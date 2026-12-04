@@ -1,5 +1,8 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RegraDeNegocioException;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -45,7 +48,7 @@ public class AtendimentoEmergencia extends Atendimento {
 
         setPaciente(paciente);
         if (!validarCondicoes()) {
-        throw new IllegalArgumentException(
+        throw new DadosInvalidosException(
             "Dados inválidos para atendimento de emergência."
         );
     }
@@ -53,7 +56,7 @@ public class AtendimentoEmergencia extends Atendimento {
 
     public void iniciarAtendimento() {
         if (!statusEmergencia.podeMudarPara(StatusEmergencia.INICIADO)) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Não foi possível iniciar o atendimento."
             );
         }
@@ -63,7 +66,7 @@ public class AtendimentoEmergencia extends Atendimento {
 
     public void concluirAtendimento() {
         if (!statusEmergencia.podeMudarPara(StatusEmergencia.CONCLUIDO)) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Não foi possível concluir o atendimento."
             );
         }

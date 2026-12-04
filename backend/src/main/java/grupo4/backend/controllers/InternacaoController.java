@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import grupo4.backend.dto.InternacaoRequest;
+import jakarta.validation.Valid;
 import grupo4.backend.models.Internacao;
 import grupo4.backend.services.InternacaoService;
 
@@ -34,7 +35,7 @@ public class InternacaoController {
 
     @PostMapping
     public ResponseEntity<Internacao> cadastrar(
-            @RequestBody InternacaoRequest dados) {
+            @Valid @RequestBody InternacaoRequest dados) {
 
         Internacao internacao = internacaoService.cadastrar(dados);
 
@@ -44,7 +45,7 @@ public class InternacaoController {
     @PutMapping("/{id}")
     public ResponseEntity<Internacao> atualizar(
             @PathVariable int id,
-            @RequestBody InternacaoRequest dados) {
+            @Valid @RequestBody InternacaoRequest dados) {
 
         Internacao internacao = internacaoService.atualizar(id, dados);
 

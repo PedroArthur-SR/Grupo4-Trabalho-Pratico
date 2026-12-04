@@ -1,6 +1,9 @@
 
 package grupo4.backend.services;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RecursoNaoEncontradoException;
+
 import grupo4.backend.dto.ProfissionalRequest;
 import grupo4.backend.models.ProfissionalSaude;
 import grupo4.backend.models.MedicoClinicoGeral;
@@ -29,13 +32,13 @@ public class ProfissionalSaudeService {
     public ProfissionalSaude buscarPorId(Integer id) {
         return profissionalRepository.findById(id)
                 .orElseThrow(() ->
-                    new RuntimeException("Profissional não encontrado"));
+                    new RecursoNaoEncontradoException("Profissional não encontrado"));
     }
 
     public ProfissionalSaude cadastrar(ProfissionalRequest dados) {
 
         if (dados.tipo() == null || dados.tipo().isBlank()) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Informe o tipo do profissional."
             );
         }
@@ -54,7 +57,7 @@ public class ProfissionalSaudeService {
 
             case "ESPECIALISTA" -> {
                 if (dados.especialidade() == null) {
-                    throw new IllegalArgumentException(
+                    throw new DadosInvalidosException(
                         "Informe a especialidade."
                     );
                 }
@@ -71,7 +74,7 @@ public class ProfissionalSaudeService {
             case "CIRURGIAO" -> {
                 if (dados.areaAtuacaoCirurgica() == null ||
                     dados.areaAtuacaoCirurgica().isBlank()) {
-                    throw new IllegalArgumentException(
+                    throw new DadosInvalidosException(
                         "Informe a área de atuação cirúrgica."
                     );
                 }
@@ -85,7 +88,7 @@ public class ProfissionalSaudeService {
                 );
             }
 
-            default -> throw new IllegalArgumentException(
+            default -> throw new DadosInvalidosException(
                 "Tipo de profissional inválido."
             );
         }
@@ -99,7 +102,7 @@ public class ProfissionalSaudeService {
         ProfissionalSaude profissional = buscarPorId(id);
 
         if (dados.tipo() == null || dados.tipo().isBlank()) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Informe o tipo do profissional."
             );
         }
@@ -108,21 +111,21 @@ public class ProfissionalSaudeService {
 
         if (profissional instanceof MedicoClinicoGeral
                 && !tipo.equals("CLINICO_GERAL")) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Não é possível alterar a categoria do profissional."
             );
         }
 
         if (profissional instanceof MedicoEspecialista
                 && !tipo.equals("ESPECIALISTA")) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Não é possível alterar a categoria do profissional."
             );
         }
 
         if (profissional instanceof Cirurgiao
                 && !tipo.equals("CIRURGIAO")) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Não é possível alterar a categoria do profissional."
             );
         }
@@ -137,7 +140,7 @@ public class ProfissionalSaudeService {
         if (profissional instanceof MedicoEspecialista especialista) {
 
             if (dados.especialidade() == null) {
-                throw new IllegalArgumentException(
+                throw new DadosInvalidosException(
                     "Informe a especialidade."
                 );
             }
@@ -149,7 +152,7 @@ public class ProfissionalSaudeService {
 
             if (dados.areaAtuacaoCirurgica() == null ||
                 dados.areaAtuacaoCirurgica().isBlank()) {
-                throw new IllegalArgumentException(
+                throw new DadosInvalidosException(
                     "Informe a área de atuação cirúrgica."
                 );
             }

@@ -1,6 +1,8 @@
 
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+
 import grupo4.backend.models.enums.Especialidade;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -26,14 +28,14 @@ public class MedicoEspecialista extends ProfissionalSaude {
     }
     public void atenderEspecialidade(ConsultaEspecializada consulta) {
         if (consulta == null) {
-            throw new IllegalArgumentException("A consulta não pode ser nula.");
+            throw new DadosInvalidosException("A consulta não pode ser nula.");
         }
 
         consulta.setProfissionalResponsavel(this);
 
         if (!consulta.validarCondicoes()) {
             consulta.setProfissionalResponsavel(null);
-            throw new IllegalArgumentException("Consulta especializada inválida.");
+            throw new DadosInvalidosException("Consulta especializada inválida.");
         }
     }
     
@@ -45,5 +47,9 @@ public class MedicoEspecialista extends ProfissionalSaude {
     public void setEspecialidade(Especialidade especialidade) {
         this.especialidade = especialidade;
     }
-    
+
+    @Override
+    public String getTipo() {
+        return "ESPECIALISTA";
+    }
 }

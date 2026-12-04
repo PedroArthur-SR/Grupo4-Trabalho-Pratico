@@ -1,4 +1,7 @@
 package grupo4.backend.models;
+
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RegraDeNegocioException;
 import grupo4.backend.models.enums.StatusConsulta; 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -43,24 +46,24 @@ public abstract class Consulta extends Atendimento{
     }
     public void cancelar() {
         if (!alterarStatus(StatusConsulta.CANCELADA)) {
-            throw new IllegalStateException("Não foi possível cancelar a consulta.");
+            throw new RegraDeNegocioException("Não foi possível cancelar a consulta.");
         }
     }
     public void realizar(String observacoes) {
         if (statusConsulta != StatusConsulta.EM_ATENDIMENTO) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "A consulta não está em atendimento."
             );
         }
 
         if (observacoes == null || observacoes.isBlank()) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "As observações são obrigatórias."
             );
         }
 
         if (!alterarStatus(StatusConsulta.CONCLUIDA)) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Não foi possível concluir a consulta."
             );
         }
@@ -68,6 +71,9 @@ public abstract class Consulta extends Atendimento{
         this.observacoesMedicas = observacoes;
     }
 
+
+    /** Modalidade da consulta, exposta na API. */
+    public abstract String getTipo();
 
     public LocalDate getData() {
         return data;

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quartos - Sistema Hospitalar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="quartos">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">✚</span><div>SIH<small>Sistema Hospitalar</small></div></div>
+    <nav>
+      <a href="index.html">Painel</a>
+      <a href="pacientes.html">Pacientes</a>
+      <a href="profissionais.html">Profissionais</a>
+      <a href="consultas.html">Consultas</a>
+      <a href="internacoes.html">Internações</a>
+      <a href="quartos.html" class="active">Quartos</a>
+      <a href="historico.html">Histórico Médico</a>
+    </nav>
+  </aside>
+
+    <main>
+    <div id="mensagens"></div>
+    <div class="page-header">
+      <div>
+        <h1>Quartos</h1>
+        <p class="subtitle">Ocupação e capacidade dos quartos</p>
+      </div>
+      <a href="quarto-form.html" class="btn btn-primary">+ Novo quarto</a>
+    </div>
+
+    <form class="toolbar">
+      <select id="filtro-andar" aria-label="Filtrar por andar">
+        <option value="">Todos os andares</option>
+      </select>
+      <select id="filtro-situacao" aria-label="Filtrar por situação">
+        <option value="">Todas as situações</option>
+        <option value="DISPONIVEL">Disponível</option>
+        <option value="OCUPADO">Ocupado</option>
+      </select>
+    </form>
+
+    <section class="rooms" id="grade"></section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

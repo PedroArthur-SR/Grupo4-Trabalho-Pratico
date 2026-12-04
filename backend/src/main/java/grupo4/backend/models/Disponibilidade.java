@@ -1,5 +1,7 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
@@ -34,13 +36,13 @@ public class Disponibilidade {
     public Disponibilidade(DayOfWeek diaSemana, LocalTime horaInicio,
                            LocalTime horaFim) {
         if (diaSemana == null || horaInicio == null || horaFim == null) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Dia e horários são obrigatórios."
             );
         }
 
         if (!horaInicio.isBefore(horaFim)) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "O horário inicial deve ser anterior ao horário final."
             );
         }

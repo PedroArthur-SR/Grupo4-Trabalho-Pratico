@@ -1,5 +1,8 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+import grupo4.backend.exceptions.RegraDeNegocioException;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -53,7 +56,7 @@ public class ProcedimentoCirurgico extends Atendimento {
 
         setPaciente(paciente);
             if (!validarCondicoes()) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "Dados inválidos para procedimento cirúrgico."
             );
     }
@@ -61,7 +64,7 @@ public class ProcedimentoCirurgico extends Atendimento {
 
     public void iniciar() {
         if (!statusProcedimento.podeMudarPara(StatusProcedimento.EM_ANDAMENTO)) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Não foi possível iniciar o procedimento."
             );
         }
@@ -74,14 +77,14 @@ public class ProcedimentoCirurgico extends Atendimento {
 
     public void concluir(String observacoesPosOperatorias) {
         if (!statusProcedimento.podeMudarPara(StatusProcedimento.CONCLUIDO)) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "O procedimento precisa estar em andamento para ser concluído."
             );
         }
 
         if (observacoesPosOperatorias == null
                 || observacoesPosOperatorias.isBlank()) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "As observações pós-operatórias são obrigatórias."
             );
         }
@@ -92,7 +95,7 @@ public class ProcedimentoCirurgico extends Atendimento {
 
     public void cancelar() {
         if (!statusProcedimento.podeMudarPara(StatusProcedimento.CANCELADO)) {
-            throw new IllegalStateException(
+            throw new RegraDeNegocioException(
                 "Somente procedimentos agendados podem ser cancelados."
             );
         }

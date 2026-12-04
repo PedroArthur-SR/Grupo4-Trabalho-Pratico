@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Internação - Sistema Hospitalar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="internacao-form">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">✚</span><div>SIH<small>Sistema Hospitalar</small></div></div>
+    <nav>
+      <a href="index.html">Painel</a>
+      <a href="pacientes.html">Pacientes</a>
+      <a href="profissionais.html">Profissionais</a>
+      <a href="consultas.html">Consultas</a>
+      <a href="internacoes.html" class="active">Internações</a>
+      <a href="quartos.html">Quartos</a>
+      <a href="historico.html">Histórico Médico</a>
+    </nav>
+  </aside>
+
+    <main>
+    <div id="mensagens"></div>
+    <div class="page-header">
+      <div>
+        <p class="breadcrumb"><a href="internacoes.html">Internações</a> / <span id="breadcrumb-atual">Nova</span></p>
+        <h1 id="titulo">Nova Internação</h1>
+      </div>
+    </div>
+
+    <form class="card" id="formulario">
+      <div class="alert alert-warn">
+        Apenas quartos com leitos livres aparecem na lista. Um quarto não pode ultrapassar sua capacidade máxima.
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="paciente">Paciente <span class="required">*</span></label>
+          <select id="paciente" required></select>
+        </div>
+        <div class="field">
+          <label for="profissional">Profissional responsável <span class="required">*</span></label>
+          <select id="profissional" required></select>
+        </div>
+        <div class="field">
+          <label for="quarto">Quarto <span class="required">*</span></label>
+          <select id="quarto" required></select>
+        </div>
+        <div class="field">
+          <label for="entrada">Data de entrada <span class="required">*</span></label>
+          <input type="date" id="entrada" required>
+        </div>
+        <div class="field">
+          <label for="prevista">Data prevista de alta <span class="required">*</span></label>
+          <input type="date" id="prevista" required>
+        </div>
+        <div class="field" id="bloco-efetiva" hidden>
+          <label for="efetiva">Data efetiva de alta</label>
+          <input type="date" id="efetiva">
+          <span class="hint">A alta é registrada pelo botão "Dar alta" na lista de internações.</span>
+        </div>
+        <div class="field full">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" placeholder="Motivo da internação, condutas, evolução do paciente"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="internacoes.html" class="btn">Cancelar</a>
+        <button type="submit" id="botao-salvar" class="btn btn-primary">Registrar internação</button>
+      </div>
+    </form>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

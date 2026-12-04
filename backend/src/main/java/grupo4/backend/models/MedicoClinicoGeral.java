@@ -1,5 +1,7 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+
 import jakarta.persistence.Entity;
 
 @Entity
@@ -19,7 +21,7 @@ public class MedicoClinicoGeral extends ProfissionalSaude {
 
     public void registrarConsulta(ConsultaRotina consulta) {
         if (consulta == null) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "A consulta não pode ser nula."
             );
         }
@@ -28,15 +30,20 @@ public class MedicoClinicoGeral extends ProfissionalSaude {
 
         if (!consulta.validarCondicoes()) {
             consulta.setProfissionalResponsavel(null);
-            throw new IllegalArgumentException("Consulta inválida.");
+            throw new DadosInvalidosException("Consulta inválida.");
         }
     }
 
     public void encaminharPaciente(Paciente paciente) {
         if (paciente == null) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "O paciente não pode ser nulo."
             );
         }
+    }
+
+    @Override
+    public String getTipo() {
+        return "CLINICO_GERAL";
     }
 }

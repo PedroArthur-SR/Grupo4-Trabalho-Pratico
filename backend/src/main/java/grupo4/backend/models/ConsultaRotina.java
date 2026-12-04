@@ -1,5 +1,7 @@
 package grupo4.backend.models;
 
+import grupo4.backend.exceptions.DadosInvalidosException;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -29,7 +31,7 @@ public class ConsultaRotina extends Consulta {
 
         setPaciente(paciente);
         if (!validarCondicoes()) {
-        throw new IllegalArgumentException(
+        throw new DadosInvalidosException(
             "Dados inválidos para consulta de rotina."
     );
 }
@@ -43,5 +45,10 @@ public class ConsultaRotina extends Consulta {
                 && !getMotivo().isBlank()
                 && getPaciente() != null
                 && getProfissionalResponsavel() instanceof MedicoClinicoGeral;
+    }
+
+    @Override
+    public String getTipo() {
+        return "ROTINA";
     }
 }

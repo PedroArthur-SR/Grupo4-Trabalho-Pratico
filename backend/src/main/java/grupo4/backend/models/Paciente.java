@@ -1,4 +1,6 @@
 package grupo4.backend.models;
+
+import grupo4.backend.exceptions.DadosInvalidosException;
 import java.time.LocalDate;
 import jakarta.persistence.*;
 
@@ -47,13 +49,13 @@ protected Paciente() {}
     }
     public int calcularIdade() {
         if (dataNascimento == null) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "A data de nascimento não pode ser nula."
             );
         }
 
         if (dataNascimento.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException(
+            throw new DadosInvalidosException(
                 "A data de nascimento não pode ser futura."
             );
         }

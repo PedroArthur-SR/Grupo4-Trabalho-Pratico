@@ -2,6 +2,9 @@
 package grupo4.backend.controllers;
 
 import grupo4.backend.dto.ConsultaRequest;
+import grupo4.backend.dto.ObservacaoRequest;
+import grupo4.backend.models.enums.StatusConsulta;
+import jakarta.validation.Valid;
 import grupo4.backend.models.Consulta;
 import grupo4.backend.services.ConsultaService;
 
@@ -38,7 +41,7 @@ public class ConsultaController {
 
     @PostMapping
     public ResponseEntity<Consulta> cadastrar(
-            @RequestBody ConsultaRequest dados) {
+            @Valid @RequestBody ConsultaRequest dados) {
 
         Consulta novaConsulta = consultaService.cadastrar(dados);
 
@@ -48,7 +51,7 @@ public class ConsultaController {
     @PutMapping("/{id}")
     public ResponseEntity<Consulta> atualizar(
             @PathVariable Integer id,
-            @RequestBody ConsultaRequest dados) {
+            @Valid @RequestBody ConsultaRequest dados) {
 
         Consulta consultaAtualizada =
                 consultaService.atualizar(id, dados);
@@ -63,5 +66,43 @@ public class ConsultaController {
         consultaService.excluir(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/confirmar")
+    public ResponseEntity<Consulta> confirmar(@PathVariable Integer id) {
+        return ResponseEntity.ok(
+            consultaService.mudarStatus(id, StatusConsulta.CONFIRMADA)
+        );
+    }
+
+    @PatchMapping("/{id}/iniciar")
+    public ResponseEntity<Consulta> iniciar(@PathVariable Integer id) {
+        return ResponseEntity.ok(
+            consultaService.mudarStatus(id, StatusConsulta.EM_ATENDIMENTO)
+        );
+    }
+
+    @PatchMapping("/{id}/realizar")
+    public ResponseEntity<Consulta> realizar(
+            @PathVariable Integer id,
+            @RequestBody ObservacaoRequest dados) {
+
+        return ResponseEntity.ok(
+            consultaService.realizar(id, dados.observacoes())
+        );
+    }
+
+    @PatchMapping("/{id}/cancelar")
+    public ResponseEntity<Consulta> cancelar(@PathVariable Integer id) {
+        return ResponseEntity.ok(
+            consultaService.mudarStatus(id, StatusConsulta.CANCELADA)
+        );
+    }
+
+    @PatchMapping("/{id}/nao-compareceu")
+    public ResponseEntity<Consulta> naoCompareceu(@PathVariable Integer id) {
+        return ResponseEntity.ok(
+            consultaService.mudarStatus(id, StatusConsulta.NAO_COMPARECEU)
+        );
     }
 }
